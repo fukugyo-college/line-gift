@@ -78,6 +78,10 @@ section{padding:clamp(48px,6vw,80px) 0 0}
 .plate h3{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:20px;line-height:1.55}
 .plate p{margin:0;color:var(--sub);font-size:15px;flex:1}
 .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 22px;margin-top:8px;border-radius:2px;background:linear-gradient(180deg,#e3c58b,#c49d5b);color:#1b2337;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.04em;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.thumb{position:relative;display:block;margin:-6px -6px 4px;aspect-ratio:16/9;overflow:hidden;border-radius:2px;border:1px solid var(--hair)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(20,27,43,.72);border:1px solid var(--gold)}
+.thumb .play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--gold)}
 .btn:hover{filter:brightness(1.07)}
 .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .btn svg{width:20px;height:20px;flex:none}
@@ -156,6 +160,7 @@ h1{font-size:clamp(26px,7.4vw,34px)}
 const N='https://app.notion.com/p/', D=id=>'https://drive.google.com/file/d/'+id+'/view';
 const cats=[
  {id:'new',name:'最新の特典',sub:'いちばん新しく追加した特典です。まずはここから。'},
+ {id:'about',name:'副業カレッジを知る',sub:'副業カレッジがどんな場所なのか、動画と公式サイトでご覧いただけます。'},
  {id:'start',name:'副業スタート編',sub:'これから副業を始める方が、最初に読んでほしい特典です。'},
  {id:'ai',name:'AI活用編',sub:'AIを使って、少ない時間で結果を出すための特典です。'},
  {id:'money',name:'お金・ポイ活編',sub:'毎月のお金を守り、ポイントやマイルで得をするための特典です。'},
@@ -178,13 +183,19 @@ const items=[
  {cat:'safe',t:'副業の確定申告・税金の基本Q&A',d:'副業で稼いだら税金はどうなる？よくある疑問をQ&Aで。',u:N+'42f9fbc5570e81389c6ed35dce5d1574',k:'web'},
  {cat:'safe',t:'副業詐欺・高額塾の見分け方チェックリスト',d:'あやしい副業や高額な塾に引っかからないためのチェック項目。',u:N+'42f9fbc5570e81f6a010e8385783e793',k:'web'}
 ];
+const about=[
+ {t:'副業カレッジ 詳細説明動画',d:'副業カレッジの内容を、動画でくわしく説明しています。',u:'https://youtu.be/G2R_lCxcM3g',k:'video',b:'動画を見る',img:'assets/video.jpg'},
+ {t:'副業カレッジ 公式サイト',d:'副業カレッジの公式サイトです。くわしい案内はこちらから。',u:'https://www.fukugyo-college-official.com',k:'site',b:'サイトを見る'}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const kind={pdf:'PDF資料',web:'Webページ'};
+const kind={pdf:'PDF資料',web:'Webページ',video:'動画',site:'公式サイト'};
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const plate=(it,n,inNew)=>`<article class="plate"><div class="meta"><span class="no">No.${String(n).padStart(2,'0')}</span>${inNew?'<span class="n">NEW</span>':''}${it.hot?'<span class="h">超おすすめ</span>':''}<span class="k">${kind[it.k]}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener"><span>受け取る</span>${arrow}</a></article>`;
+const info=it=>`<article class="plate">${it.img?`<a class="thumb" href="${esc(it.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(it.img)}" alt="" loading="lazy" width="960" height="540"><span class="play"></span></a>`:''}<div class="meta"><span class="k">${kind[it.k]}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener"><span>${esc(it.b)}</span>${arrow}</a></article>`;
 const num=new Map(items.map((it,i)=>[it,i+1]));
 const newest=items.filter(i=>i.isNew).slice(0,4);
 document.getElementById('list').innerHTML=cats.map(c=>{
+  if(c.id==='about')return `<section id="about"><div class="sh"><h2 class="min">${c.name}</h2><i></i><p>${c.sub}</p></div><div class="grid">${about.map(info).join('')}</div></section>`;
   const list=c.id==='new'?newest:items.filter(i=>i.cat===c.id);
   return `<section id="${c.id}"><div class="sh"><h2 class="min">${c.name}</h2><i></i><p>${c.sub}</p></div><div class="grid">${list.map(i=>plate(i,num.get(i),c.id==='new')).join('')}</div></section>`;
 }).join('');
