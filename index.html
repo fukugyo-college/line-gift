@@ -167,7 +167,6 @@ const cats=[
  {id:'safe',name:'税金・安心編',sub:'副業で損をしないため、だまされないための特典です。'}
 ];
 const items=[
- {cat:'ai',isNew:1,t:'コピペだけ！Claudeに「動画編集スキル」を入れる方法',d:'文章をコピペして送るだけ。撮った動画のカット・字幕・BGMをClaudeにまかせられます。',u:N+'43a9fbc5570e81579bdde076bc7e053c',k:'web'},
  {cat:'ai',isNew:1,t:'凡人のみつをでも7事業回せるAIの使い分け全部見せます',d:'Grok・ChatGPT・Claude・Museの使い分けと、今日から使えるコピペ文。',u:N+'4269fbc5570e814bbc57e3a0af0f9a7e',k:'web'},
  {cat:'start',t:'副業ジャンル別スタートガイド（最初の7日間）',d:'ジャンルごとに、最初の1週間でやることを1日ずつまとめました。',u:N+'42f9fbc5570e81dd94f0f164a1f8f0b0',k:'web'},
  {cat:'start',t:'スキマ時間発見ワークシート',d:'1日のどこに副業の時間があるかを、書き込みながら見つけます。',u:N+'42f9fbc5570e81dfb4ccf17bf0e6265b',k:'web'},
@@ -182,7 +181,8 @@ const items=[
  {cat:'money',hot:1,t:'ホテルステイで人生が変わるクレジットカード',d:'ホテルの特典が使えるカードと、その活かし方。',u:D('1K2mGyHuNv7nEsoEbFMKOkY4Pvl2mN6Pm'),k:'pdf'},
  {cat:'money',hot:1,t:'マイルで世界を旅行できるようになるクレジットカード',d:'マイルを貯めて旅行に使うための、カード選びと貯め方。',u:D('1fsvdzvDGE7NuDJmCwT4EMQ_fFbPtQ0zP'),k:'pdf'},
  {cat:'safe',t:'副業の確定申告・税金の基本Q&A',d:'副業で稼いだら税金はどうなる？よくある疑問をQ&Aで。',u:N+'42f9fbc5570e81389c6ed35dce5d1574',k:'web'},
- {cat:'safe',t:'副業詐欺・高額塾の見分け方チェックリスト',d:'あやしい副業や高額な塾に引っかからないためのチェック項目。',u:N+'42f9fbc5570e81f6a010e8385783e793',k:'web'}
+ {cat:'safe',t:'副業詐欺・高額塾の見分け方チェックリスト',d:'あやしい副業や高額な塾に引っかからないためのチェック項目。',u:N+'42f9fbc5570e81f6a010e8385783e793',k:'web'},
+ {cat:'ai',isNew:1,t:'コピペだけ！Claudeに「動画編集スキル」を入れる方法',d:'文章をコピペして送るだけ。撮った動画のカット・字幕・BGMをClaudeにまかせられます。',u:N+'43a9fbc5570e81579bdde076bc7e053c',k:'web'}
 ];
 const about=[
  {t:'副業カレッジ 詳細説明動画',d:'副業カレッジの内容を、動画でくわしく説明しています。',u:'https://youtu.be/G2R_lCxcM3g',k:'video',b:'動画を見る',img:'assets/video.jpg'},
@@ -194,7 +194,7 @@ const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const plate=(it,n,inNew)=>`<article class="plate"><div class="meta"><span class="no">No.${String(n).padStart(2,'0')}</span>${inNew?'<span class="n">NEW</span>':''}${it.hot?'<span class="h">超おすすめ</span>':''}<span class="k">${kind[it.k]}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener"><span>受け取る</span>${arrow}</a></article>`;
 const info=it=>`<article class="plate">${it.img?`<a class="thumb" href="${esc(it.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(it.img)}" alt="" loading="lazy" width="960" height="540"><span class="play"></span></a>`:''}<div class="meta"><span class="k">${kind[it.k]}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener"><span>${esc(it.b)}</span>${arrow}</a></article>`;
 const num=new Map(items.map((it,i)=>[it,i+1]));
-const newest=items.filter(i=>i.isNew).slice(0,4);
+const newest=items.filter(i=>i.isNew).reverse().slice(0,4);
 document.getElementById('list').innerHTML=cats.map(c=>{
   if(c.id==='about')return `<section id="about"><div class="sh"><h2 class="min">${c.name}</h2><i></i><p>${c.sub}</p></div><div class="grid">${about.map(info).join('')}</div></section>`;
   const list=c.id==='new'?newest:items.filter(i=>i.cat===c.id);
